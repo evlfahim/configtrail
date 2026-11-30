@@ -6,6 +6,7 @@ Local-first config drift checker for apps/services: diffs .env files, package.js
 - `packages/configtrail-core` — pure TypeScript, zero runtime deps. Exposes `check({ repoPath })`.
 - `packages/configtrail-cli` — `configtrail` bin (npx-runnable).
 - `packages/configtrail-vscode` — VS Code extension wrapping the core.
+- `action/` — GitHub Action wrapper (`configtrail/action`).
 - `fixtures/sample-repo` — sample fixture repo used for manual checks.
 
 ## Develop
@@ -24,5 +25,15 @@ npx configtrail --fix-suggest       # append suggested fixes
 ```
 Exit codes: 0 clean, 1 drift, 2 error.
 
+## GitHub Action
+```yaml
+- uses: <owner>/configtrail/action@v0.1.0
+  with:
+    path: '.'
+    json: 'false'
+    fix-suggest: 'false'
+```
+The action installs and builds the workspace, then runs `configtrail check`; the build fails (exit 1) on drift. See `action/README.md`.
+
 ## Status
-Steps 1-7 complete: parsers, redaction, baseline pinning, cross-file consistency, JSON/human reports and the CLI (`check`, `baseline`, `--json`, `--fix-suggest`).
+Steps 1-8 complete: parsers, redaction, baseline pinning, cross-file consistency, JSON/human reports and the CLI (`check`, `baseline`, `--json`, `--fix-suggest`).

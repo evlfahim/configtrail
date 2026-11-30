@@ -1,0 +1,39 @@
+name: ConfigTrail
+description: Local-first config drift checker - fails the build on config drift
+author: ConfigTrail
+branding:
+  icon: git-compare
+  color: purple
+inputs:
+  path:
+    description: Path to the repository to check
+    required: false
+    default: '.'
+  json:
+    description: Emit machine-readable JSON output
+    required: false
+    default: 'false'
+  fix-suggest:
+    description: Append a suggested fix for each finding
+    required: false
+    default: 'false'
+runs:
+  using: composite
+  steps:
+    - name: Set up Node.js
+      uses: actions/setup-node@v4
+      with:
+        node-version: '20'
+    - name: Install and build ConfigTrail
+      shell: bash
+      run: |
+        cd "${{ github.action_path }}"
+        npm ci
+        npm run build
+    - name: Run ConfigTrail check
+      shell: bash
+      run: |
+        ARGS=(check "${{ inputs.path }}")
+        if [ "${{ inputs.json }}" = "true" ]; then ARGS+=(--json); fi
+        if [ "${{ inputs.fix-suggest }}" = "true" ]; then ARGS+=(--fix-suggest); fi
+        node "${{ github.action_path }}/packages/configtrail-cli/dist/cli.js" "${ARGS[@]}"
