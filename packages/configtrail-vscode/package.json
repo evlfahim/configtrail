@@ -1,0 +1,30 @@
+{
+  "name": "configtrail-vscode",
+  "displayName": "ConfigTrail",
+  "version": "0.1.0",
+  "description": "VS Code extension for ConfigTrail config drift checking",
+  "publisher": "configtrail",
+  "engines": {
+    "vscode": "^1.90.0"
+  },
+  "categories": ["Linters", "Other"],
+  "activationEvents": ["onCommand:configtrail.check", "onCommand:configtrail.baseline"],
+  "main": "./dist/extension.js",
+  "contributes": {
+    "commands": [
+      { "command": "configtrail.check", "title": "ConfigTrail: Check drift" },
+      { "command": "configtrail.baseline", "title": "ConfigTrail: Pin baseline" }
+    ]
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  },
+  "dependencies": {
+    "configtrail-core": "0.1.0"
+  },
+  "devDependencies": {
+    "@types/vscode": "^1.90.0"
+  },
+  "license": "MIT"
+}

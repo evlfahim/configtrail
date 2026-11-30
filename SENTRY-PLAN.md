@@ -27,7 +27,7 @@ TypeScript/Node (zero runtime deps, npx-runnable) with a thin VS Code extension 
 Core logic lives in a standalone npm package (configtrail-core) with a pure check(repoPath) API; the VS Code extension and web UI are thin wrappers around it, so it can be re-wrapped as a CLI, GitHub Action, or other plugin without touching the core.
 
 ## Steps
-- [ ] 1. Scaffold npm workspace: configtrail-core (pure TS, zero deps), configtrail-cli (npx bin), configtrail-vscode (extension), with vitest tests and a sample fixture repo
+- [x] 1. Scaffold npm workspace: configtrail-core (pure TS, zero deps), configtrail-cli (npx bin), configtrail-vscode (extension), with vitest tests and a sample fixture repo
 - [ ] 2. Implement parsers: .env family (with comments/quotes/multiline), package.json scripts, GitHub Actions workflows (env/secrets/scripts), flag sources (env-prefixed flags, flags.json)
 - [ ] 3. Implement secret redaction: classify values (secret vs non-secret by key name heuristics + .env.example allowlist), hash and truncate, never print raw secret values
 - [ ] 4. Implement baseline pinning: `configtrail baseline` writes .configtrail/baseline.json; `configtrail check` diffs current vs baseline and vs .env.example
