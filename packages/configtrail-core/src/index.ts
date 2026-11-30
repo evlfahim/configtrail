@@ -18,6 +18,7 @@ export * from './parsers/env.js';
 export * from './parsers/packageJson.js';
 export * from './parsers/workflow.js';
 export * from './parsers/flags.js';
+export * from './redact.js';
 
 export function check(options: CheckOptions): CheckResult {
   return {
