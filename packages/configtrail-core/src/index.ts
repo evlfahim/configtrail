@@ -43,3 +43,4 @@ export function check(options: CheckOptions): CheckResult {
   const ok = !findings.some((f) => f.severity === 'error' || f.severity === 'warning');
   return { repoPath: options.repoPath, ok, findings };
 }
+export * from './report.js';
