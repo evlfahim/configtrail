@@ -1,0 +1,9 @@
+name: CI
+on: [push]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    env:
+      CI_ONLY_VAR: 1
+    steps:
+      - run: npm run missing-script

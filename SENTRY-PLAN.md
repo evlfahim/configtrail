@@ -41,4 +41,4 @@ Core logic lives in a standalone npm package (configtrail-core) with a pure chec
 - [x] 12. Fix action/action.yml to resolve the CLI path from github.workspace and run npm ci/build from the repo root
 - [x] 13. Make .env.example allowlist not override secret key-name heuristics (e.g. API_KEY stays redacted)
 - [x] 14. Print --fix-suggest suggestions inline per finding in human mode
-- [ ] 15. Add EADDRINUSE/graceful-shutdown handling to the web server and a fixture exercising error/warning drift paths
+- [x] 15. Add EADDRINUSE/graceful-shutdown handling to the web server and a fixture exercising error/warning drift paths

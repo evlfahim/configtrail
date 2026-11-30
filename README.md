@@ -86,7 +86,11 @@ node packages/configtrail-web/dist/server.js [path] [--port=4173]
 - `/api/report` — JSON report (same shape as `configtrail check --json`)
 - `/api/health` — health check
 
-Pass `?path=/abs/path` to view a different repo.
+Pass `?path=/abs/path` to view a different repo (resolved relative to the server's cwd if not absolute).
+
+The server exits with code 2 and a clear message if the port is already in use (`EADDRINUSE`); pick another port with `--port=<n>` or `PORT=<n>`. It shuts down gracefully on SIGINT/SIGTERM.
+
+A fixture exercising error/warning drift paths lives at `fixtures/error-warning-repo` (parse errors, removed keys/scripts, changed values, CI script missing, CI env not in .env).
 
 ## Use configtrail-core as a library
 

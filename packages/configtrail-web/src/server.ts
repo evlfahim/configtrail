@@ -102,7 +102,23 @@ if (isMain) {
   const port = portArg ? Number(portArg.split('=')[1]) : Number(process.env.PORT ?? 4173);
   const pathArg = args.find((a) => !a.startsWith('--')) ?? process.cwd();
   const server = createDashboardServer(pathArg);
+  server.on('error', (err: NodeJS.ErrnoException) => {
+    if (err.code === 'EADDRINUSE') {
+      console.error(`configtrail-web: port ${port} is already in use. Use --port=<n> or PORT=<n> to pick another port.`);
+      process.exit(2);
+    }
+    console.error(`configtrail-web: server error: ${err.message}`);
+    process.exit(2);
+  });
   server.listen(port, () => {
     console.log(`configtrail-web: dashboard at http://127.0.0.1:${port}/ (repo: ${resolve(pathArg)})`);
   });
+  const shutdown = (signal: string) => {
+    console.log(`\nconfigtrail-web: received ${signal}, shutting down`);
+    server.close(() => process.exit(0));
+    // force-exit if connections linger
+    setTimeout(() => process.exit(0), 2000).unref();
+  };
+  process.on('SIGINT', () => shutdown('SIGINT'));
+  process.on('SIGTERM', () => shutdown('SIGTERM'));
 }

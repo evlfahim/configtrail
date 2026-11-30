@@ -1,0 +1,11 @@
+{
+  "version": 1,
+  "createdAt": "2026-11-30T00:00:00.000Z",
+  "env": {
+    "APP_NAME": { "key": "APP_NAME", "secret": false, "display": "old-app", "hash": "000000000000", "length": 8 },
+    "OLD_KEY": { "key": "OLD_KEY", "secret": false, "display": "x", "hash": "000000000000", "length": 1 }
+  },
+  "scripts": { "test": "000000000000", "old-script": "000000000000" },
+  "workflow": { "env": { "CI_ONLY_VAR": "000000000000" }, "secrets": [], "scripts": ["test"] },
+  "flags": {}
+}

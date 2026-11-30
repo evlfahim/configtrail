@@ -40,3 +40,18 @@ describe('dashboard server', () => {
     expect(res.status).toBe(404);
   });
 });
+
+describe('server lifecycle', () => {
+  it('emits EADDRINUSE error when port is taken', async () => {
+    server = createDashboardServer(fixture);
+    await new Promise<void>((r) => server!.listen(0, r));
+    const port = (server.address() as any).port;
+    const second = createDashboardServer(fixture);
+    const err = await new Promise<NodeJS.ErrnoException>((r) => {
+      second.once('error', r);
+      second.listen(port);
+    });
+    expect(err.code).toBe('EADDRINUSE');
+    second.close();
+  });
+});
