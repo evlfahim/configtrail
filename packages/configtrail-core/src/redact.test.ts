@@ -34,10 +34,10 @@ describe('redactValue', () => {
     expect(r.display.length).toBeLessThanOrEqual(80);
     expect(r.display.endsWith('…')).toBe(true);
   });
-  it('allowlist overrides secret heuristic', () => {
-    const r = redactValue('API_KEY', 'example-key-value', { allowlist: ['API_KEY'] });
-    expect(r.secret).toBe(false);
-    expect(r.display).toBe('example-key-value');
+  it('secret key-name heuristic always wins', () => {
+    const r = redactValue('API_KEY', 'example-key-value');
+    expect(r.secret).toBe(true);
+    expect(r.display).not.toContain('example-key-value');
   });
   it('handles empty secret', () => {
     const r = redactValue('API_KEY', '');

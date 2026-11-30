@@ -15,8 +15,7 @@ export function diffBaseline(snap: RepoSnapshot, baseline: BaselineSnapshot | un
   for (const k of curKeys) if (!baseKeys.has(k)) findings.push({ severity: 'warning', code: 'ENV_KEY_ADDED', message: `Env key '${k}' added since baseline` });
   for (const k of baseKeys) if (!curKeys.has(k)) findings.push({ severity: 'error', code: 'ENV_KEY_REMOVED', message: `Env key '${k}' removed since baseline` });
   // env value changes (compare hashes)
-  const allowlist = new Set(Object.keys(snap.exampleEnv));
-  const curRedacted = redactEnv(snap.env, { allowlist });
+  const curRedacted = redactEnv(snap.env);
   for (const k of curKeys) {
     if (baseKeys.has(k) && baseline.env[k] && baseline.env[k].hash !== curRedacted[k].hash) {
       findings.push({ severity: 'warning', code: 'ENV_VALUE_CHANGED', message: `Env key '${k}' value changed since baseline (${baseline.env[k].display} -> ${curRedacted[k].display})` });

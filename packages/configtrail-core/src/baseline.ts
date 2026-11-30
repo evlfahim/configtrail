@@ -79,8 +79,7 @@ export function loadSnapshot(repoPath: string): RepoSnapshot {
 
 export function buildBaseline(repoPath: string): BaselineSnapshot {
   const snap = loadSnapshot(repoPath);
-  const allowlist = new Set(Object.keys(snap.exampleEnv));
-  const env = redactEnv(snap.env, { allowlist });
+  const env = redactEnv(snap.env);
   const scripts: Record<string, string> = {};
   for (const [k, v] of Object.entries(snap.scripts)) scripts[k] = sha256Prefix(v);
   const wfEnv: Record<string, string> = {};

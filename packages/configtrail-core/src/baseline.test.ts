@@ -21,9 +21,9 @@ describe('baseline', () => {
     const b = loadBaseline(dir);
     expect(b).toBeDefined();
     expect(b!.version).toBe(1);
-    // API_KEY is allowlisted via .env.example -> non-secret display
-    expect(b!.env.API_KEY.secret).toBe(false);
-    expect(b!.env.API_KEY.display).toContain('super');
+    // API_KEY is allowlisted via .env.example but still secret by key-name heuristic
+    expect(b!.env.API_KEY.secret).toBe(true);
+    expect(b!.env.API_KEY.display).not.toContain('supersecretvalue123');
   });
   it('check is clean right after pinning', () => {
     writeBaseline(dir);

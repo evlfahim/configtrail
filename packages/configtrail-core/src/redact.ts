@@ -28,19 +28,17 @@ function truncate(value: string, max: number): string {
 }
 
 export interface RedactOptions {
-  /** Keys treated as non-secret (e.g. keys present in .env.example). */
-  allowlist?: ReadonlySet<string> | string[];
   /** Max chars for non-secret display. Default 80. */
   maxDisplay?: number;
 }
 
 /** Redact a single value. Secrets: first 4 chars + length + sha256 prefix. Non-secrets: truncated raw value. */
 export function redactValue(key: string, value: string, options: RedactOptions = {}): RedactedValue {
-  const allowlist = options.allowlist instanceof Set ? options.allowlist : new Set(options.allowlist ?? []);
   const maxDisplay = options.maxDisplay ?? 80;
   const hash = sha256Prefix(value);
   const length = value.length;
-  const secret = isSecretKey(key) && !allowlist.has(key);
+  // Secret key-name heuristic always wins: an allowlisted key that looks secret stays redacted.
+  const secret = isSecretKey(key);
   if (!secret) {
     return { key, secret: false, display: truncate(value, maxDisplay), hash, length };
   }
