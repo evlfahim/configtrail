@@ -1,0 +1,58 @@
+{
+  "version": 1,
+  "createdAt": "2026-11-30T20:27:17.402Z",
+  "env": {
+    "APP_NAME": {
+      "key": "APP_NAME",
+      "secret": false,
+      "display": "sample-app",
+      "hash": "50848436517c",
+      "length": 10
+    },
+    "APP_ENV": {
+      "key": "APP_ENV",
+      "secret": false,
+      "display": "production",
+      "hash": "ab8e18ef4ebe",
+      "length": 10
+    },
+    "DATABASE_URL": {
+      "key": "DATABASE_URL",
+      "secret": false,
+      "display": "postgres://localhost:5432/sample",
+      "hash": "706336ba114f",
+      "length": 32
+    },
+    "API_KEY": {
+      "key": "API_KEY",
+      "secret": false,
+      "display": "supersecretvalue123",
+      "hash": "21af5cbcc653",
+      "length": 19
+    },
+    "FEATURE_NEW_DASHBOARD": {
+      "key": "FEATURE_NEW_DASHBOARD",
+      "secret": false,
+      "display": "true",
+      "hash": "b5bea41b6c62",
+      "length": 4
+    }
+  },
+  "scripts": {
+    "dev": "bc6e22596325",
+    "build": "5efcd711594e",
+    "test": "ad6cd6b8acf3"
+  },
+  "workflow": {
+    "env": {
+      "APP_ENV": "9f86d081884c"
+    },
+    "secrets": [],
+    "scripts": [
+      "test"
+    ]
+  },
+  "flags": {
+    "FEATURE_NEW_DASHBOARD": true
+  }
+}

@@ -6,6 +6,6 @@ describe('check', () => {
     const result = check({ repoPath: '/tmp/example' });
     expect(result.repoPath).toBe('/tmp/example');
     expect(result.ok).toBe(true);
-    expect(result.findings).toEqual([]);
+    expect(result.findings.map((f) => f.code)).toEqual(['NO_BASELINE']);
   });
 });
