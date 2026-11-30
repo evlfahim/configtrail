@@ -37,4 +37,4 @@ Core logic lives in a standalone npm package (configtrail-core) with a pure chec
 - [x] 8. Add GitHub Action wrapper (configtrail/action) that runs check and fails the build on drift
 - [x] 9. Build VS Code extension: status bar item, command palette (Check drift, Pin baseline), Problems panel diagnostics with redacted values
 - [x] 10. Add optional local web dashboard (node server, no deps) rendering the JSON report
-- [ ] 11. Write README with quickstart, plugin/extension instructions, and how to consume configtrail-core as a library
+- [x] 11. Write README with quickstart, plugin/extension instructions, and how to consume configtrail-core as a library
