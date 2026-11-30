@@ -37,3 +37,19 @@ The action installs and builds the workspace, then runs `configtrail check`; the
 
 ## Status
 Steps 1-8 complete: parsers, redaction, baseline pinning, cross-file consistency, JSON/human reports and the CLI (`check`, `baseline`, `--json`, `--fix-suggest`).
+
+## VS Code extension
+
+`packages/configtrail-vscode` wraps `configtrail-core`. Install/build:
+
+```sh
+npm install
+npm run build --workspace=configtrail-core
+npm run build --workspace=configtrail-vscode
+```
+
+Then press `F5` in VS Code (with the extension folder open) or package with `vsce`.
+
+- Status bar item (bottom right) shows finding counts; click it to re-run the check.
+- Command palette: **ConfigTrail: Check drift** and **ConfigTrail: Pin baseline**.
+- Findings appear in the Problems panel as diagnostics (redacted values, never raw secrets).
