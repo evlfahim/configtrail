@@ -17,8 +17,12 @@ npm test
 
 ## Run the CLI
 ```sh
-node packages/configtrail-cli/dist/cli.js fixtures/sample-repo
+npx configtrail [path]              # check (default)
+npx configtrail baseline [path]     # pin .configtrail/baseline.json
+npx configtrail --json              # machine-readable output
+npx configtrail --fix-suggest       # append suggested fixes
 ```
+Exit codes: 0 clean, 1 drift, 2 error.
 
 ## Status
-Step 1 (scaffold) complete. Parsers, redaction, baseline, consistency checks and reports land in later steps.
+Steps 1-7 complete: parsers, redaction, baseline pinning, cross-file consistency, JSON/human reports and the CLI (`check`, `baseline`, `--json`, `--fix-suggest`).

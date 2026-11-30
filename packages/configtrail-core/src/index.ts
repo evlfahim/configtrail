@@ -44,3 +44,4 @@ export function check(options: CheckOptions): CheckResult {
   return { repoPath: options.repoPath, ok, findings };
 }
 export * from './report.js';
+export * from './suggest.js';
