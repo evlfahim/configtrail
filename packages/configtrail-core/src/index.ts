@@ -21,9 +21,11 @@ export * from './parsers/flags.js';
 export * from './redact.js';
 export * from './baseline.js';
 export * from './diff.js';
+export * from './consistency.js';
 
 import { loadSnapshot, loadBaseline } from './baseline.js';
 import { diffBaseline, diffExample } from './diff.js';
+import { consistencyChecks } from './consistency.js';
 
 export function check(options: CheckOptions): CheckResult {
   const snap = loadSnapshot(options.repoPath);
@@ -31,6 +33,7 @@ export function check(options: CheckOptions): CheckResult {
   const findings = [
     ...diffBaseline(snap, baseline),
     ...diffExample(snap),
+    ...consistencyChecks(snap, options.repoPath),
     ...snap.envErrors.map((e) => ({ severity: 'warning' as const, code: 'ENV_PARSE_ERROR', message: e })),
     ...snap.exampleErrors.map((e) => ({ severity: 'warning' as const, code: 'EXAMPLE_PARSE_ERROR', message: e })),
     ...snap.packageErrors.map((e) => ({ severity: 'warning' as const, code: 'PACKAGE_PARSE_ERROR', message: e })),

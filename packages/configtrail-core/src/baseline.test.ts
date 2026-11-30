@@ -29,7 +29,7 @@ describe('baseline', () => {
     writeBaseline(dir);
     const r = check({ repoPath: dir });
     expect(r.findings.filter((f) => f.code === 'NO_BASELINE')).toEqual([]);
-    expect(r.findings.filter((f) => f.code.startsWith('ENV_') || f.code.startsWith('SCRIPT_'))).toEqual([]);
+    expect(r.findings.filter((f) => (f.code.startsWith('ENV_') || f.code.startsWith('SCRIPT_')) && f.code !== 'ENV_NOT_IN_CI')).toEqual([]);
   });
   it('flags drift after baseline pinned', () => {
     writeBaseline(dir);

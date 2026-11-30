@@ -31,7 +31,7 @@ Core logic lives in a standalone npm package (configtrail-core) with a pure chec
 - [x] 2. Implement parsers: .env family (with comments/quotes/multiline), package.json scripts, GitHub Actions workflows (env/secrets/scripts), flag sources (env-prefixed flags, flags.json)
 - [x] 3. Implement secret redaction: classify values (secret vs non-secret by key name heuristics + .env.example allowlist), hash and truncate, never print raw secret values
 - [x] 4. Implement baseline pinning: `configtrail baseline` writes .configtrail/baseline.json; `configtrail check` diffs current vs baseline and vs .env.example
-- [ ] 5. Implement cross-file consistency checks: CI env vs .env keys, scripts referenced in CI vs package.json, flags used in code vs defined, with severity levels
+- [x] 5. Implement cross-file consistency checks: CI env vs .env keys, scripts referenced in CI vs package.json, flags used in code vs defined, with severity levels
 - [ ] 6. Add JSON and human-readable report output plus exit codes (0 clean, 1 drift, 2 error)
 - [ ] 7. Write CLI: `npx configtrail` runs check, `--baseline`, `--json`, `--fix-suggest`
 - [ ] 8. Add GitHub Action wrapper (configtrail/action) that runs check and fails the build on drift
