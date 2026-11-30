@@ -28,7 +28,7 @@ Core logic lives in a standalone npm package (configtrail-core) with a pure chec
 
 ## Steps
 - [x] 1. Scaffold npm workspace: configtrail-core (pure TS, zero deps), configtrail-cli (npx bin), configtrail-vscode (extension), with vitest tests and a sample fixture repo
-- [ ] 2. Implement parsers: .env family (with comments/quotes/multiline), package.json scripts, GitHub Actions workflows (env/secrets/scripts), flag sources (env-prefixed flags, flags.json)
+- [x] 2. Implement parsers: .env family (with comments/quotes/multiline), package.json scripts, GitHub Actions workflows (env/secrets/scripts), flag sources (env-prefixed flags, flags.json)
 - [ ] 3. Implement secret redaction: classify values (secret vs non-secret by key name heuristics + .env.example allowlist), hash and truncate, never print raw secret values
 - [ ] 4. Implement baseline pinning: `configtrail baseline` writes .configtrail/baseline.json; `configtrail check` diffs current vs baseline and vs .env.example
 - [ ] 5. Implement cross-file consistency checks: CI env vs .env keys, scripts referenced in CI vs package.json, flags used in code vs defined, with severity levels

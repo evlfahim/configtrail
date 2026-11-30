@@ -14,6 +14,11 @@ export interface Finding {
   message: string;
 }
 
+export * from './parsers/env.js';
+export * from './parsers/packageJson.js';
+export * from './parsers/workflow.js';
+export * from './parsers/flags.js';
+
 export function check(options: CheckOptions): CheckResult {
   return {
     repoPath: options.repoPath,
