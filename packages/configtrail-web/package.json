@@ -1,0 +1,19 @@
+{
+  "name": "configtrail-web",
+  "version": "0.1.0",
+  "description": "Local-first web dashboard for ConfigTrail reports",
+  "type": "module",
+  "bin": {
+    "configtrail-web": "./dist/server.js"
+  },
+  "main": "./dist/server.js",
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "test": "vitest run",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  },
+  "dependencies": {
+    "configtrail-core": "0.1.0"
+  },
+  "license": "MIT"
+}

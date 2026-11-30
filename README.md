@@ -53,3 +53,18 @@ Then press `F5` in VS Code (with the extension folder open) or package with `vsc
 - Status bar item (bottom right) shows finding counts; click it to re-run the check.
 - Command palette: **ConfigTrail: Check drift** and **ConfigTrail: Pin baseline**.
 - Findings appear in the Problems panel as diagnostics (redacted values, never raw secrets).
+
+## Web dashboard
+
+`configtrail-web` serves a local, zero-dependency dashboard rendering the JSON report:
+
+```sh
+node packages/configtrail-web/dist/server.js [path] [--port=4173]
+# or after build: npx configtrail-web [path]
+```
+
+- `/` — HTML dashboard (summary cards + findings with redacted values and suggested fixes)
+- `/api/report` — JSON report (same shape as `configtrail check --json`)
+- `/api/health` — health check
+
+Pass `?path=/abs/path` to view a different repo.
