@@ -30,3 +30,17 @@ describe('report', () => {
     expect(out).toContain('drift found');
   });
 });
+
+describe('formatHuman with fixSuggest', () => {
+  it('prints suggestions inline per finding', () => {
+    const r: CheckResult = {
+      repoPath: '/x', ok: false,
+      findings: [{ severity: 'error', code: 'NO_BASELINE', message: 'no baseline' }],
+    };
+    const out = formatHuman(r, { fixSuggest: true });
+    const lines = out.split('\n');
+    expect(lines[0]).toContain('[NO_BASELINE]');
+    expect(lines[1]).toContain('→');
+    expect(lines[1]).toContain('configtrail baseline');
+  });
+});

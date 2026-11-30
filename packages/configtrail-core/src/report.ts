@@ -1,4 +1,5 @@
 import type { CheckResult, Finding } from './index.js';
+import { suggestFix } from './suggest.js';
 
 export interface ReportSummary {
   total: number;
@@ -30,9 +31,15 @@ export function formatJson(result: CheckResult): string {
 
 const ICONS: Record<Finding['severity'], string> = { error: '✗', warning: '⚠', info: 'ℹ' };
 
-export function formatHuman(result: CheckResult): string {
+export function formatHuman(result: CheckResult, opts: { fixSuggest?: boolean } = {}): string {
   const lines: string[] = [];
-  for (const f of result.findings) lines.push(`${ICONS[f.severity]} [${f.code}] ${f.message}`);
+  for (const f of result.findings) {
+    lines.push(`${ICONS[f.severity]} [${f.code}] ${f.message}`);
+    if (opts.fixSuggest) {
+      const s = suggestFix(f);
+      if (s) lines.push(`    → ${s}`);
+    }
+  }
   const s = summarize(result.findings);
   lines.push(`configtrail: ${result.ok ? 'clean' : 'drift found'} (${s.total} finding(s): ${s.errors} error, ${s.warnings} warning, ${s.infos} info)`);
   return lines.join('\n');

@@ -44,13 +44,7 @@ try {
       console.log(formatJson(result));
     }
   } else {
-    console.log(formatHuman(result));
-    if (fixSuggest) {
-      for (const f of result.findings) {
-        const s = suggestFix(f);
-        if (s) console.log(`  → ${s}`);
-      }
-    }
+    console.log(formatHuman(result, { fixSuggest }));
   }
   process.exit(result.ok ? 0 : 1);
 } catch (err) {
