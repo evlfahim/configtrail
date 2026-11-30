@@ -38,7 +38,7 @@ Core logic lives in a standalone npm package (configtrail-core) with a pure chec
 - [x] 9. Build VS Code extension: status bar item, command palette (Check drift, Pin baseline), Problems panel diagnostics with redacted values
 - [x] 10. Add optional local web dashboard (node server, no deps) rendering the JSON report
 - [x] 11. Write README with quickstart, plugin/extension instructions, and how to consume configtrail-core as a library
-- [ ] 12. Fix action/action.yml to resolve the CLI path from github.workspace and run npm ci/build from the repo root
+- [x] 12. Fix action/action.yml to resolve the CLI path from github.workspace and run npm ci/build from the repo root
 - [ ] 13. Make .env.example allowlist not override secret key-name heuristics (e.g. API_KEY stays redacted)
 - [ ] 14. Print --fix-suggest suggestions inline per finding in human mode
 - [ ] 15. Add EADDRINUSE/graceful-shutdown handling to the web server and a fixture exercising error/warning drift paths

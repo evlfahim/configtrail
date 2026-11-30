@@ -27,7 +27,7 @@ runs:
     - name: Install and build ConfigTrail
       shell: bash
       run: |
-        cd "${{ github.action_path }}"
+        cd "${{ github.workspace }}"
         npm ci
         npm run build
     - name: Run ConfigTrail check
@@ -36,4 +36,4 @@ runs:
         ARGS=(check "${{ inputs.path }}")
         if [ "${{ inputs.json }}" = "true" ]; then ARGS+=(--json); fi
         if [ "${{ inputs.fix-suggest }}" = "true" ]; then ARGS+=(--fix-suggest); fi
-        node "${{ github.action_path }}/packages/configtrail-cli/dist/cli.js" "${ARGS[@]}"
+        node "${{ github.workspace }}/packages/configtrail-cli/dist/cli.js" "${ARGS[@]}"
